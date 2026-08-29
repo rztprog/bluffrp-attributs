@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BLUFF RP — Attributs initiaux</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="panel">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">CRÉATION DE PERSONNAGE</p>
+          <h1>ATTRIBUTS INITIAUX</h1>
+          <p class="intro">Choisis les prédispositions de ton personnage. Tu pourras les développer ensuite en jeu.</p>
+        </div>
+        <div class="brand">
+          <div class="brand-name">BLUFF</div>
+          <div class="brand-sub">RP</div>
+        </div>
+      </header>
+
+      <section class="rules">
+        <div class="rule">
+          <span class="rule-icon">★</span>
+          <div><strong>1 attribut maître</strong><span>jusqu'à 100%</span></div>
+        </div>
+        <div class="rule">
+          <span class="rule-icon">✦✦</span>
+          <div><strong>2 spécialisations</strong><span>jusqu'à 75%</span></div>
+        </div>
+        <div class="rule">
+          <span class="rule-icon">▦</span>
+          <div><strong>4 attributs standards</strong><span>jusqu'à 50%</span></div>
+        </div>
+        <div class="points-box">
+          <strong id="pointsRemaining">12</strong>
+          <span>POINTS RESTANTS</span>
+        </div>
+      </section>
+
+      <section id="attributes" class="attributes"></section>
+
+      <section class="legend">
+        <div><span class="dot quick"></span><strong>0–25%</strong><span>Rapide</span></div>
+        <div><span class="dot normal"></span><strong>25–50%</strong><span>Normal</span></div>
+        <div><span class="dot slow"></span><strong>50–75%</strong><span>Lent</span></div>
+        <div><span class="dot very-slow"></span><strong>75–100%</strong><span>Très lent</span></div>
+      </section>
+
+      <footer class="footer">
+        <button class="ghost" id="resetBtn">Réinitialiser</button>
+        <p id="hint">Clique sur ★ pour choisir le maître, puis sur ✦ pour choisir 2 spécialisations.</p>
+        <button class="primary" id="confirmBtn">CONFIRMER LA RÉPARTITION</button>
+      </footer>
+    </section>
+  </main>
+
+  <template id="attributeTemplate">
+    <article class="attribute-row">
+      <div class="attribute-main">
+        <button class="role-btn master-btn" title="Définir comme maître">★</button>
+        <button class="role-btn spec-btn" title="Définir comme spécialisation">✦</button>
+        <div class="attribute-icon"></div>
+        <div class="attribute-copy">
+          <div class="name-line">
+            <h2 class="attribute-name"></h2>
+            <span class="role-label"></span>
+          </div>
+          <p class="attribute-category"></p>
+        </div>
+      </div>
+
+      <div class="meter-area">
+        <div class="boxes"></div>
+        <div class="value">
+          <strong class="value-number">20%</strong>
+          <span class="cap-label">CAP 50%</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="step minus" aria-label="Diminuer">−</button>
+        <button class="step plus" aria-label="Augmenter">+</button>
+      </div>
+
+      <p class="description"></p>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
